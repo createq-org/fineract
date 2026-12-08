@@ -302,6 +302,7 @@ public final class MathUtil {
 
     /**
      * @return BigDecimal with scale set to the 'digitsAfterDecimal' of the parameter currency
+     * A null amount stays null; it is never read as zero.
      */
     public static BigDecimal normalizeAmount(BigDecimal amount, @NonNull MonetaryCurrency currency) {
         return amount == null ? null : amount.setScale(currency.getDigitsAfterDecimal(), MoneyHelper.getRoundingMode());
